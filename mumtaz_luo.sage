@@ -110,7 +110,9 @@ def cprsa_attack(N, e, dbits, gbits, ladders=((2, 0), (3, 0), (2, 1), (4, 0)), v
     return None
 
 
-if __name__ == '__main__':
+# 注意: `sage foo.sage` 直接运行时脚本被加载进 sage.all 模块,
+# __name__ 是 'sage.all' 而非 '__main__', 两个名字都要放行.
+if __name__ in ('__main__', 'sage.all', '__mp_main__'):
     if len(sys.argv) > 1:
         prm = json.load(open(sys.argv[1]))
         res = cprsa_attack(prm["N"], prm["e"], prm["dbits"], prm["gbits"],
