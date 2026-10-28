@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 examples/*.json.bak
+boundary_tests/
+.dsh

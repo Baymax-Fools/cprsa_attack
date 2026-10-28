@@ -43,8 +43,13 @@ def sage_available(sage_cmd=None):
     return shutil.which(cmd[0]) is not None
 
 
-def attack_mumtaz_luo(N, e, dbits, gbits, ladders=None, sage_cmd=None, verbose=True):
-    """成功返回 (p, q, d), 失败/无 sage 返回 None."""
+def attack_mumtaz_luo(N, e, dbits, gbits, ladders=None, sage_cmd=None,
+                      verbose=True, timeout=None, reduce_op="LLL", bkz_block=20):
+    """成功返回 (p, q, d), 失败/无 sage 返回 None.
+
+    timeout: 单次 sage 子进程的秒级预算, 超时杀进程并返回 None (视为失败).
+    reduce_op: "LLL"(默认) 或 "BKZ"(更强归约, 配合 bkz_block, 慢但可推高可解 δ).
+    """
     cmd = _sage_cmd_list(sage_cmd)
     if not shutil.which(cmd[0]):
         if verbose:
@@ -58,6 +63,9 @@ def attack_mumtaz_luo(N, e, dbits, gbits, ladders=None, sage_cmd=None, verbose=T
     params = {"N": int(N), "e": int(e), "dbits": int(dbits), "gbits": int(gbits)}
     if ladders:
         params["ladders"] = [list(x) for x in ladders]
+    if reduce_op != "LLL":
+        params["reduce"] = reduce_op
+        params["bkz_block"] = int(bkz_block)
     fd, path = tempfile.mkstemp(suffix=".json", prefix="cprsa_")
     with os.fdopen(fd, "w") as fp:
         json.dump(params, fp)
@@ -65,9 +73,15 @@ def attack_mumtaz_luo(N, e, dbits, gbits, ladders=None, sage_cmd=None, verbose=T
     params_arg = _to_wsl_path(path) if via_wsl else path
     try:
         t0 = time.time()
-        proc = subprocess.run(cmd + [script_arg, params_arg],
-                              capture_output=True, cwd=_HERE,
-                              encoding="utf-8", errors="replace")
+        try:
+            proc = subprocess.run(cmd + [script_arg, params_arg],
+                                  capture_output=True, cwd=_HERE,
+                                  encoding="utf-8", errors="replace",
+                                  timeout=timeout)
+        except subprocess.TimeoutExpired:
+            if verbose:
+                print("[-] mumtaz_luo: sage 超时 (%ss 预算), 记为失败" % timeout)
+            return None
         out = proc.stdout or ""
         if via_wsl and out.startswith("\\r\\n"):  # wsl 输出的 CRLF 修正
             out = out.replace("\\r\\n", "\\n")

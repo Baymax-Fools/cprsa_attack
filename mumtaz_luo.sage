@@ -70,7 +70,8 @@ def _finish(N, e, d, ak, bk):
     return (d, p, N // p) if p > 1 and N % p == 0 else None
 
 
-def cprsa_attack(N, e, dbits, gbits, ladders=((2, 0), (3, 0), (2, 1), (4, 0)), verbose=True):
+def cprsa_attack(N, e, dbits, gbits, ladders=((2, 0), (3, 0), (2, 1), (4, 0)),
+                 verbose=True, reduce_op="LLL", bkz_block=20):
     N, e = Integer(N), Integer(e)
     n2 = N.nbits()
     X1 = 2 ^ dbits
@@ -86,10 +87,15 @@ def cprsa_attack(N, e, dbits, gbits, ladders=((2, 0), (3, 0), (2, 1), (4, 0)), v
     for (s, t) in ladders:
         dim = (s + 1) ^ 2 * (s + t + 1)
         if verbose:
-            print("[*] s=%d t=%d dim=%d LLL..." % (s, t, dim))
+            print("[*] s=%d t=%d dim=%d %s..." % (s, t, dim, reduce_op))
             sys.stdout.flush()
         B, idx = _build_lattice(f, P.gens(), s, t, X1, X2, X3, Xinf)
-        B = B.LLL()
+        if reduce_op == "BKZ":
+            # fpylll 默认双精度在巨条目(>3kb)上 RuntimeError: Aborted,
+            # NTL 后端(精确算术)稳健但更慢.
+            B = B.BKZ(block_size=bkz_block, algorithm="NTL")
+        else:
+            B = B.LLL()
         polys = _polys_from_short_vectors(B, idx, X1, X2, X3)
         if len(polys) < 3:
             continue
@@ -116,7 +122,9 @@ if __name__ in ('__main__', 'sage.all', '__mp_main__'):
     if len(sys.argv) > 1:
         prm = json.load(open(sys.argv[1]))
         res = cprsa_attack(prm["N"], prm["e"], prm["dbits"], prm["gbits"],
-                           ladders=[tuple(x) for x in prm.get("ladders", ((2, 0), (3, 0), (2, 1), (4, 0)))])
+                           ladders=[tuple(x) for x in prm.get("ladders", ((2, 0), (3, 0), (2, 1), (4, 0)))],
+                           reduce_op=prm.get("reduce", "LLL"),
+                           bkz_block=prm.get("bkz_block", 20))
         if res:
             print("CPRSA_RESULT " + json.dumps({"d": str(res[0]), "p": str(res[1]), "q": str(res[2])}))
         else:
