@@ -103,11 +103,13 @@ def _finish(N, e, d, ak, bk):
     return (d, p, N // p) if 1 < p < N and N % p == 0 else None
 
 
-def _try_ideal(Fp, gz, gens_list, N, e):
-    """仅当有限域理想为零维时求簇并逐点验证, 成功即返回 (d, p, q)."""
+def _try_ideal(Fp, gz, gens_list, N, e, max_vdim=32):
+    """仅当有限域理想为零维且解空间维数可控时求簇并逐点验证, 成功即返回 (d, p, q)."""
     try:
         I = Fp.ideal(gens_list)
         if I.dimension() != 0:
+            return None
+        if I.vector_space_dimension() > max_vdim:
             return None
         V = I.variety()
     except Exception:
@@ -131,7 +133,7 @@ def _extract_root(Fp, gz, f_y, polys, N, e):
     fp_polys = []
     for h in polys:
         fh = Fp(h)
-        if fh and fh != f_y:
+        if fh and fh.total_degree() >= 1 and fh != f_y:
             fp_polys.append(fh)
 
     # 策略1: 超定快路径 (f + 前 3 个短向量, 以及纯前 4 个短向量)

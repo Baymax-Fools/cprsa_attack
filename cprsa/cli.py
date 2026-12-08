@@ -321,7 +321,8 @@ def _cmd_doctor(args):
     if cmd:
         ver = ""
         try:
-            p = subprocess.run(cmd + ["--version"], capture_output=True, timeout=15,
+            p = subprocess.run(cmd + ["--version"], stdin=subprocess.DEVNULL,
+                               capture_output=True, timeout=15,
                                encoding="utf-8", errors="replace")
             if p.returncode == 0:
                 ver = p.stdout.strip().splitlines()[0] if p.stdout.strip() else ""

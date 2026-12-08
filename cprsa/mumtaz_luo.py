@@ -71,7 +71,7 @@ def _probe_wsl_sage():
         probe = cmd[:-1] + ["which", "sage"]
         try:
             proc = subprocess.run(
-                probe, capture_output=True, timeout=6,
+                probe, stdin=subprocess.DEVNULL, capture_output=True, timeout=6,
                 encoding="utf-8", errors="replace",
             )
             if proc.returncode == 0 and proc.stdout.strip():
@@ -157,6 +157,7 @@ def attack_mumtaz_luo(N, e, dbits, gbits, ladders=None, sage_cmd=None,
     script_arg = _to_wsl_path(_SAGE_SCRIPT) if via_wsl else _SAGE_SCRIPT
     params_arg = _to_wsl_path(path) if via_wsl else path
     run_kwargs = dict(
+        stdin=subprocess.DEVNULL,
         capture_output=True,
         encoding="utf-8",
         errors="replace",
