@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cprsa"
+version = "0.2.0"
+description = "Common Prime RSA attack toolkit: p=2ga+1, q=2gb+1, gcd(p-1,q-1)=2g"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8"
+keywords = ["rsa", "crypto", "common-prime", "lattice", "wiener", "ctf", "factoring"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Security :: Cryptography",
+    "Operating System :: OS Independent",
+    "Private :: Do Not Upload",
+]
+dependencies = []  # 纯标准库; 格攻击臂运行时自动探测原生/WSL SageMath
+
+[project.scripts]
+cprsa = "cprsa.cli:main"
+
+[tool.setuptools]
+packages = ["cprsa"]
+
+[tool.setuptools.package-data]
+cprsa = ["*.sage"]

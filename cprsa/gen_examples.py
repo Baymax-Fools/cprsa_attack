@@ -6,10 +6,9 @@ import os
 import random
 from math import gcd
 
-from common import is_probable_prime, n_random_bits, bytes_to_int
+from .common import is_probable_prime, n_random_bits, bytes_to_int
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "examples")
+OUT = os.path.join(os.getcwd(), "examples")  # 输出到当前目录下 (库化后不再锚定仓库根)
 
 
 def gen_cp_rsa(nbits, gamma):
@@ -72,11 +71,12 @@ def make_example(name, nbits, gamma, dbits=None, note=""):
 SPECS = [
     # (文件名, 攻击臂, nbits, gamma, dbits, 说明)
     ("ex_known_g_big",   "known_g",     512, 0.35, None, "g=179bit > a+b (~158bit) -> 二次分支"),
-    ("ex_known_g_bsgs",  "known_g",     512, 0.23, None, "γ<1/4, c≈21bit -> BSGS 分支"),
+    ("ex_known_g_bsgs",  "known_g",     512, 0.23, None, "γ<1/4, c≈21bit -> 紧缩 BSGS 分支"),
     ("ex_known_ab",      "known_ab",    512, 0.30, None, "已知 a,b 解二次方程"),
+    ("ex_wiener",        "wiener",     1024, 0.10,  180, "γ=0.10, d=180bit < 1/4-γ/2 -> 纯 Python Wiener 秒解"),
     ("ex_rho",           "rho",         256, 0.48, None, "γ→1/2, rho 预期 ~2^3 步"),
     ("ex_small_gamma",   "factor_nm1",  130, 0.15, None, "g=19bit 小因子, 分解 N-1 后链 BSGS"),
-    ("ex_lattice",       "mumtaz_luo", 1024, 0.40, 150,  "d=150bit, 27 维格可解 (需 Sage)"),
+    ("ex_lattice",       "mumtaz_luo", 1024, 0.40,  150, "d=150bit, 27 维格可解 (需 Sage)"),
 ]
 
 

@@ -3,3 +3,7 @@ __pycache__/
 examples/*.json.bak
 boundary_tests/
 .dsh
+build/
+dist/
+*.egg-info/
+examples/__pycache__/

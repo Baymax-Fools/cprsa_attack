@@ -4,7 +4,7 @@
 N = 2g(2gab+a+b)+1  =>  4ab·g^2 + 2(a+b)·g - (N-1) = 0
 直接解二次方程得 g, 多项式时间 O(log N).
 """
-from common import solve_quadratic, finish
+from .common import solve_quadratic, finish
 
 
 def attack_known_ab(N, a, b, verbose=True):
@@ -24,6 +24,7 @@ def attack_known_ab(N, a, b, verbose=True):
 
 if __name__ == "__main__":
     import json, sys
-    ex = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "examples/ex_known_ab.json"))
+    with open(sys.argv[1] if len(sys.argv) > 1 else "examples/ex_known_ab.json", "r", encoding="utf-8") as fp:
+        ex = json.load(fp)
     t = ex["truth"]
     print(attack_known_ab(ex["N"], t["a"], t["b"]))
