@@ -7,7 +7,7 @@ p = 2ga + 1,  q = 2gb + 1,  gcd(p - 1, q - 1) = 2g
 N = 2g(2gab + a + b) + 1,   λ(N) = 2gab,   γ = log_N g,   δ = log_N d
 ```
 
-覆盖 [qsdz 的 Common Prime RSA 笔记](https://hasegawaazusa.github.io/common-prime-rsa.html) 里的几种场景，以及 Zheng 2024 (eprint 2023/1330) 的小私钥三元格攻击。
+覆盖 [qsdz 的 Common Prime RSA 笔记](https://hasegawaazusa.github.io/common-prime-rsa.html) 里的几种场景，以及 Zheng 2024 (eprint 2023/1330) 的小私钥三元格攻击。对应的原理推导和格构造笔记写在我的博客：[Mumtaz-Luo 攻击（common prime RSA）](https://baymax-fools.github.io/2026/10/14/crypto/Mumtaz-Luo%20%E6%94%BB%E5%87%BB%EF%BC%88common%20prime%20RSA%EF%BC%89/)。
 
 ## 软件环境
 
@@ -192,11 +192,12 @@ examples/*.json        # 测试样例
 
 ## 参考资料
 
-1. qsdz, 《Common Prime RSA 笔记》 — https://hasegawaazusa.github.io/common-prime-rsa.html
-2. M. J. Wiener, *Cryptanalysis of short RSA secret exponents*, IEEE TIT 36(3), 1990.
-3. M. Mumtaz, F. Luo, *An improvement over the Jochemsz-May attack on common prime RSA*, Inf. Sci. 538, 2020.
-4. M. Zheng, *Revisiting Small Private Key Attacks on Common Prime RSA*, IEEE Access, 2024 (eprint 2023/1330).
-5. É. Jochemsz, A. May, *A Strategy for Finding Roots of Multivariate Polynomials with New Applications in Attacking RSA Variants*, ASIACRYPT 2006 (eprint 2006/216).
+1. 本人笔记，[Mumtaz-Luo 攻击（common prime RSA）](https://baymax-fools.github.io/2026/10/14/crypto/Mumtaz-Luo%20%E6%94%BB%E5%87%BB%EF%BC%88common%20prime%20RSA%EF%BC%89/)
+2. qsdz, 《Common Prime RSA 笔记》 — https://hasegawaazusa.github.io/common-prime-rsa.html
+3. M. J. Wiener, *Cryptanalysis of short RSA secret exponents*, IEEE TIT 36(3), 1990.
+4. M. Mumtaz, F. Luo, *An improvement over the Jochemsz-May attack on common prime RSA*, Inf. Sci. 538, 2020.
+5. M. Zheng, *Revisiting Small Private Key Attacks on Common Prime RSA*, IEEE Access, 2024 (eprint 2023/1330).
+6. É. Jochemsz, A. May, *A Strategy for Finding Roots of Multivariate Polynomials with New Applications in Attacking RSA Variants*, ASIACRYPT 2006 (eprint 2006/216).
 
 ## License
 
