@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+*.sage.py
 examples/*.json.bak
 boundary_tests/
 .dsh
